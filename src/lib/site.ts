@@ -1,22 +1,31 @@
 export const site = {
-  name: "cyberstudiolab",
+  name: "CYBER STUDIO LAB",
+  shortName: "CSL",
   domain: "cyberstudiolab.com",
   url: "https://cyberstudiolab.com",
   description:
-    "cyberstudiolab is a beginner-friendly developer and cybersecurity knowledge platform: blogs, tutorials, animated videos, and tips for building better, more secure software and infrastructure.",
-  tagline: "Learn. Build. Secure.",
-  promise: "Learn technologies. Write better code. Understand security. Build reliable systems.",
-  servicesPartner: "DevCoreBit",
+    "CYBER STUDIO LAB is a next-generation technology education platform. Master AI, DevOps, Python, Full Stack, and Cybersecurity through 12-week instructor-led programs with a 7-day free trial.",
+  tagline: "Learn. Build. Launch.",
+  promise: "Master tomorrow's technology through hands-on learning, real-world projects and industry-focused training.",
   year: 2026,
+  pricing: "₹15,000–₹16,000",
+  duration: "12 weeks",
+  trialDays: 7,
 } as const;
 
 export const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/blog", label: "Blogs" },
-  { href: "/tutorials", label: "Tutorials" },
-  { href: "/videos", label: "Videos" },
-  { href: "/tips", label: "Tips & Tricks" },
-  { href: "/labs", label: "Labs" },
-  { href: "/services", label: "Services" },
+  { href: "/#courses", label: "Courses" },
+  { href: "/#roadmap", label: "Roadmap" },
+  { href: "/#projects", label: "Projects" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const footerCourseLinks = [
+  { href: "/courses/ai-development", label: "AI Development" },
+  { href: "/courses/devops-engineering", label: "DevOps Engineering" },
+  { href: "/courses/python-development", label: "Python Development" },
+  { href: "/courses/full-stack-development", label: "Full Stack Development" },
+  { href: "/courses/cybersecurity", label: "Cybersecurity" },
 ] as const;

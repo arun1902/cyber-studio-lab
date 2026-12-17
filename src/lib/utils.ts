@@ -14,3 +14,9 @@ export function formatDate(iso: string) {
 export function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
+
+/** Accepts Indian and general mobile numbers with optional + and spaces. */
+export function isValidPhone(value: string) {
+  const digits = value.replace(/[^\d]/g, "");
+  return digits.length >= 10 && digits.length <= 15;
+}

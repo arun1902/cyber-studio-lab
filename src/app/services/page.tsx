@@ -54,7 +54,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero index="06" kicker="Services" title="From reading about it to running it in production.">
-        When your team needs hands-on help, CyberStudioLab offers professional security, cloud, DevOps, and implementation services, delivered with support from {site.servicesPartner}.
+        When teams need hands-on help, CYBER STUDIO LAB can connect training outcomes with practical engineering work across security, cloud, DevOps, and implementation.
       </PageHero>
       <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-24">
         <ul className="grid gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-3">
@@ -72,7 +72,7 @@ export default function ServicesPage() {
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-yellow">How engagements work</p>
             <h2 className="mt-3 font-display text-4xl tracking-[-0.04em]">Clear scope. Practical outcomes.</h2>
             <p className="mt-4 max-w-md text-mist">
-              CyberStudioLab stays an independent educational platform. Delivery is handled with {site.servicesPartner}, so the teaching stays vendor-neutral and the implementation has a dedicated engineering team behind it.
+              CYBER STUDIO LAB stays focused on education first. Implementation support is scoped separately so teaching stays practical and vendor-neutral.
             </p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">

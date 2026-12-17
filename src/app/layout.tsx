@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import Script from "next/script";
+import { CustomCursor } from "@/components/animations/custom-cursor";
 import { Grain } from "@/components/animations/grain";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/navigation/navbar";
@@ -9,14 +10,14 @@ import { site } from "@/lib/site";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-space",
+  variable: "--font-fraunces",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-source",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -33,21 +34,20 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "software development",
-    "cybersecurity",
-    "application security",
-    "devops",
-    "devsecops",
-    "cloud security",
-    "docker",
-    "kubernetes",
-    "tutorials",
+    "technology training",
+    "AI development course",
+    "DevOps course",
+    "Python course",
+    "full stack course",
+    "cybersecurity course",
+    "12 week coding bootcamp",
+    "free trial",
     site.name,
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: site.url,
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f9fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#1e1b4b" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f5f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090D" },
   ],
-  colorScheme: "light dark",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -78,7 +78,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrains.variable} light h-full`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${sourceSans.variable} ${jetbrains.variable} h-full`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col bg-ink font-sans text-paper antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
@@ -94,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Grain />
+          <CustomCursor />
           <Navbar />
           <main id="content" className="flex-1">
             {children}

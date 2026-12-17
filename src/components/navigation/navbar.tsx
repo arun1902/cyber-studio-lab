@@ -3,6 +3,7 @@
 import { SearchDialog } from "@/components/navigation/search-dialog";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Logo } from "@/components/ui/logo";
+import { PrimaryButton } from "@/components/ui/primary-button";
 import { SocialIcon } from "@/components/ui/social-icon";
 import { socialLinks } from "@/data/social-links";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -14,9 +15,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+function linkPath(href: string) {
+  return href.split("#")[0] || "/";
+}
+
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const path = linkPath(href);
+  if (path === "/") return pathname === "/" && !href.includes("#");
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export function Navbar() {
@@ -63,7 +69,7 @@ export function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
         <div
           className={cn(
-            "pointer-events-auto mx-auto flex max-w-[1200px] items-center justify-between gap-4 rounded-2xl border px-3 py-2.5 transition-all duration-300 md:px-4",
+            "pointer-events-auto mx-auto flex max-w-[1200px] items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 transition-all duration-300 md:px-4",
             scrolled || open
               ? "border-line shadow-[var(--shadow)] backdrop-blur-xl"
               : "border-transparent bg-transparent",
@@ -80,11 +86,18 @@ export function Navbar() {
                   href={link.href}
                   className={cn(
                     "relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.8rem] font-medium tracking-[-0.01em] transition-colors",
-                    active ? "bg-cyan/10 text-cyan" : "text-paper/70 hover:text-paper",
+                    active ? "text-paper" : "text-paper/65 hover:text-paper",
                   )}
                   aria-current={active ? "page" : undefined}
                 >
                   {link.label}
+                  <span
+                    className={cn(
+                      "absolute inset-x-2 -bottom-0.5 h-px bg-gradient-to-r from-purple via-blue to-lime transition-opacity duration-300",
+                      active ? "opacity-100" : "opacity-0",
+                    )}
+                    aria-hidden="true"
+                  />
                 </Link>
               );
             })}
@@ -92,7 +105,7 @@ export function Navbar() {
           <div className="flex items-center gap-1 md:gap-2">
             <button
               type="button"
-              className="hidden h-10 items-center gap-3 rounded-xl border border-line px-3 text-mist transition-colors hover:border-cyan hover:text-paper md:inline-flex"
+              className="hidden h-10 items-center gap-3 rounded-xl border border-line px-3 text-mist transition-colors hover:border-blue hover:text-paper md:inline-flex"
               aria-label="Search"
               aria-keyshortcuts="Control+K Meta+K"
               onClick={() => setSearchPath(pathname)}
@@ -103,13 +116,18 @@ export function Navbar() {
             </button>
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-xl text-paper/75 transition-colors hover:text-cyan md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl text-paper/75 transition-colors hover:text-blue md:hidden"
               aria-label="Search"
               onClick={() => setSearchPath(pathname)}
             >
               <Search className="h-4 w-4" />
             </button>
             <ThemeToggle />
+            <div className="hidden lg:block">
+              <PrimaryButton href="/#trial" magnetic={false} className="h-10 px-4 text-xs">
+                Start free trial
+              </PrimaryButton>
+            </div>
             <button
               type="button"
               className="grid h-10 w-10 place-items-center rounded-xl xl:hidden"
@@ -145,22 +163,27 @@ export function Navbar() {
                       href={link.href}
                       className={cn(
                         "flex items-baseline justify-between border-b border-line py-3 font-display text-3xl tracking-[-0.04em]",
-                        isActive(pathname, link.href) && "text-cyan",
+                        isActive(pathname, link.href) && "text-blue",
                       )}
                       onClick={() => setMenuPath(null)}
                     >
                       {link.label}
-                      <span className="font-mono text-xs tracking-[0.18em] text-yellow">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-xs tracking-[0.18em] text-lime">{String(index + 1).padStart(2, "0")}</span>
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="flex items-center gap-4">
-                {socialLinks.map((link) => (
-                  <a key={link.platform} href={link.href} target="_blank" rel="noreferrer" aria-label={link.label} className="text-mist hover:text-cyan">
-                    <SocialIcon platform={link.platform} />
-                  </a>
-                ))}
+              <div className="space-y-6">
+                <PrimaryButton href="/#trial" className="w-full" magnetic={false}>
+                  Start free trial
+                </PrimaryButton>
+                <div className="flex items-center gap-4">
+                  {socialLinks.map((link) => (
+                    <a key={link.platform} href={link.href} target="_blank" rel="noreferrer" aria-label={link.label} className="text-mist hover:text-blue">
+                      <SocialIcon platform={link.platform} />
+                    </a>
+                  ))}
+                </div>
               </div>
             </nav>
           </motion.div>

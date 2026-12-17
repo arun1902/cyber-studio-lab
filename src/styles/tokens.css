@@ -1,50 +1,65 @@
-/* Brand: indigo + orange, light-first (cyberstudiolab) */
-:root {
-  --ink: #f8f9fc;
-  --paper: #1e1b4b;
-  --mist: #64748b;
-  --cyan: #4f46e5;
-  --yellow: #f97316;
-  --line: rgba(30, 27, 75, 0.1);
-  --blue: #6366f1;
-  --surface: rgba(79, 70, 229, 0.04);
-  --surface-strong: #ffffff;
-  --code-bg: #1e1b4b;
+/* CYBER STUDIO LAB — dark-first futuristic brand */
+:root,
+:root.dark {
+  --ink: #08090d;
+  --ink-secondary: #10111a;
+  --paper: #ffffff;
+  --mist: #a1a1aa;
+  --purple: #8b5cf6;
+  --blue: #00cfff;
+  --lime: #b8ff5c;
+  --cyan: #8b5cf6;
+  --yellow: #b8ff5c;
+  --line: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-strong: #10111a;
+  --code-bg: #0c0d14;
   --on-accent: #ffffff;
-  --glow: rgba(79, 70, 229, 0.1);
-  --glow-soft: rgba(249, 115, 22, 0.08);
-  --grain-opacity: 0.025;
-  --grid-line: rgba(79, 70, 229, 0.06);
-  --field-line: rgba(30, 27, 75, 0.16);
-  --field-placeholder: rgba(30, 27, 75, 0.38);
-  --prose: rgba(30, 27, 75, 0.78);
-  --nav-bg: rgba(248, 249, 252, 0.88);
-  --shadow: 0 16px 40px rgba(30, 27, 75, 0.08);
-  --radius: 1rem;
-  color-scheme: light;
+  --glow: rgba(139, 92, 246, 0.22);
+  --glow-blue: rgba(0, 207, 255, 0.18);
+  --glow-lime: rgba(184, 255, 92, 0.12);
+  --glow-soft: rgba(0, 207, 255, 0.1);
+  --grain-opacity: 0.04;
+  --grid-line: rgba(139, 92, 246, 0.07);
+  --field-line: rgba(255, 255, 255, 0.16);
+  --field-placeholder: rgba(161, 161, 170, 0.7);
+  --prose: rgba(255, 255, 255, 0.78);
+  --nav-bg: rgba(8, 9, 13, 0.72);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius: 1.25rem;
+  --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #00cfff 55%, #b8ff5c 120%);
+  --gradient-cta: linear-gradient(120deg, #8b5cf6, #00cfff);
+  color-scheme: dark;
 }
 
-/* Optional dark mode: deep navy, not pure black */
-:root.dark {
-  --ink: #1e1b4b;
-  --paper: #f1f5f9;
-  --mist: #94a3b8;
-  --cyan: #818cf8;
-  --yellow: #fb923c;
-  --line: rgba(241, 245, 249, 0.12);
-  --blue: #a5b4fc;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-strong: #2a2760;
-  --code-bg: #12103a;
+/* Optional light theme — warmer paper so gaps feel less empty */
+:root.light {
+  --ink: #ebe9e4;
+  --ink-secondary: #f7f5f1;
+  --paper: #17161c;
+  --mist: #5c5a63;
+  --purple: #7c3aed;
+  --blue: #0891b2;
+  --lime: #65a30d;
+  --cyan: #7c3aed;
+  --yellow: #65a30d;
+  --line: rgba(12, 13, 20, 0.1);
+  --surface: rgba(124, 58, 237, 0.04);
+  --surface-strong: #ffffff;
+  --code-bg: #0c0d14;
   --on-accent: #ffffff;
-  --glow: rgba(129, 140, 248, 0.12);
-  --glow-soft: rgba(251, 146, 60, 0.08);
-  --grain-opacity: 0.035;
-  --grid-line: rgba(129, 140, 248, 0.06);
-  --field-line: rgba(241, 245, 249, 0.2);
-  --field-placeholder: rgba(241, 245, 249, 0.4);
-  --prose: rgba(241, 245, 249, 0.8);
-  --nav-bg: rgba(30, 27, 75, 0.88);
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-  color-scheme: dark;
+  --glow: rgba(124, 58, 237, 0.1);
+  --glow-blue: rgba(8, 145, 178, 0.08);
+  --glow-lime: rgba(101, 163, 13, 0.08);
+  --glow-soft: rgba(8, 145, 178, 0.06);
+  --grain-opacity: 0.02;
+  --grid-line: rgba(124, 58, 237, 0.06);
+  --field-line: rgba(12, 13, 20, 0.16);
+  --field-placeholder: rgba(82, 82, 91, 0.55);
+  --prose: rgba(12, 13, 20, 0.78);
+  --nav-bg: rgba(244, 245, 248, 0.88);
+  --shadow: 0 16px 40px rgba(12, 13, 20, 0.08);
+  --gradient-brand: linear-gradient(135deg, #7c3aed 0%, #0891b2 55%, #65a30d 120%);
+  --gradient-cta: linear-gradient(120deg, #7c3aed, #0891b2);
+  color-scheme: light;
 }

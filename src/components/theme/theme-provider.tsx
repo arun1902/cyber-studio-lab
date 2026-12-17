@@ -18,8 +18,8 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Always start as light on server + first client render to avoid hydration mismatch.
-  const [theme, setThemeState] = useState<Theme>("light");
+  // Match the dark brand default used by themeInitScript to avoid hydration mismatch.
+  const [theme, setThemeState] = useState<Theme>("dark");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

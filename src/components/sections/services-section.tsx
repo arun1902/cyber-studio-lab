@@ -15,7 +15,7 @@ export function ServicesSection() {
             Need it done, not just explained?
           </h2>
           <p className="mt-5 max-w-lg text-mist">
-            Professional security, cloud, DevOps, and implementation services, delivered with support from {site.servicesPartner}. Same standards we teach, applied to your systems.
+            Professional security, cloud, DevOps, and implementation services scoped for teams that need hands-on help. Same standards we teach, applied to your systems.
           </p>
           <Link
             href="/services"
