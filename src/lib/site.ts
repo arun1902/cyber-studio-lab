@@ -4,18 +4,18 @@ export const site = {
   domain: "cyberstudiolab.com",
   url: "https://cyberstudiolab.com",
   description:
-    "CYBER STUDIO LAB is a next-generation technology education platform. Master AI, DevOps, Python, Full Stack, and Cybersecurity through 12-week instructor-led programs with a 7-day free trial.",
-  tagline: "Learn. Build. Launch.",
-  promise: "Master tomorrow's technology through hands-on learning, real-world projects and industry-focused training.",
+    "Cyber Studio Lab is a technology learning company. Practical courses, live training, hands-on projects, and mentorship for students, graduates, beginners, and working professionals.",
+  tagline: "Learn Technology. Build Skills. Create Your Future.",
+  promise:
+    "Practical technology learning through structured programs, live training, hands-on projects, expert mentorship, and career-focused skill development.",
   year: 2026,
-  pricing: "₹15,000–₹16,000",
   duration: "12 weeks",
   trialDays: 7,
 } as const;
 
 export const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/#courses", label: "Courses" },
+  { href: "/#courses", label: "Programs" },
   { href: "/#roadmap", label: "Roadmap" },
   { href: "/#projects", label: "Projects" },
   { href: "/about", label: "About" },

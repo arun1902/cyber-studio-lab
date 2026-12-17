@@ -38,7 +38,7 @@ const courses = [
   "AI Development & Generative AI",
   "DevOps & Cloud Engineering",
   "Python Development",
-  "Full Stack Development (React + Next.js)",
+  "Full Stack Web Development",
   "Cybersecurity Fundamentals",
 ] as const;
 
@@ -102,13 +102,13 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#2a2a33]">
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-[#c43b5a]" role="alert">
+        <p id={`${id}-error`} className="text-sm text-red-500" role="alert">
           {error}
         </p>
       ) : null}
@@ -117,7 +117,7 @@ function Field({
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#e4e2ec] bg-white px-3.5 py-3 text-[0.95rem] text-[#1c1b22] outline-none transition-[border-color,box-shadow] placeholder:text-[#9a97a5] focus:border-[#8B5CF6] focus:shadow-[0_0_0_3px_rgba(139,92,246,0.15)] disabled:opacity-60";
+  "w-full rounded-2xl border border-[#e7e5ef] bg-[#f7f6fb] px-4 py-3.5 text-[0.95rem] text-paper outline-none transition-[border-color,box-shadow,background-color] placeholder:text-mist/65 hover:border-[#d7d3e4] focus:border-purple/45 focus:bg-white focus:shadow-[0_0_0_4px_rgba(103,61,230,0.12)] disabled:opacity-60";
 
 export function RegistrationForm() {
   const router = useRouter();
@@ -248,34 +248,75 @@ export function RegistrationForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="registration-form overflow-hidden rounded-3xl border border-[#ebe8f4] bg-white shadow-[0_18px_50px_rgba(28,27,45,0.08)]"
+      className="registration-form overflow-hidden rounded-[1.75rem] border border-white/80 bg-white shadow-[0_24px_70px_rgba(16,12,40,0.08)]"
     >
-      <div className="border-b border-[#efeaf8] bg-[linear-gradient(180deg,#fbfaff_0%,#ffffff_100%)] px-6 py-6 md:px-8 md:py-7">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-[#8B5CF6]/10 px-3 py-1 text-xs font-semibold text-[#7c3aed]">7-DAY FREE TRIAL</span>
-          <span className="text-sm text-[#6f6c7a]">No payment details required.</span>
-        </div>
-        <p className="mt-4 text-sm font-semibold tracking-[0.04em] text-[#8B5CF6]">CYBER STUDIO LAB</p>
-        <h1
-          className="mt-2 text-[clamp(1.8rem,3.5vw,2.6rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-[#17161c]"
-          style={{ fontFamily: "var(--font-form-display), var(--font-source), sans-serif" }}
-        >
-          Let&apos;s build your future in tech.
-        </h1>
-        <p className="mt-2 max-w-xl text-[0.95rem] leading-7 text-[#5c5a66]">
-          Tell us a little about yourself. We&apos;ll help you find the right technology learning path.
-        </p>
+      <div className="relative overflow-hidden border-b border-line px-6 py-7 md:px-8 md:py-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(103,61,230,0.14)_0%,rgba(103,61,230,0.04)_42%,transparent_72%)]"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-[rgba(103,61,230,0.12)] blur-2xl" />
 
-        <div className="mt-6">
-          <div className="mb-2 flex items-center justify-between text-sm text-[#6f6c7a]">
-            <span>
-              Step {step} of 2 — {step === 1 ? "Personal & education" : "Your tech journey"}
+        <div className="relative">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full bg-purple px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white">
+              7-day free trial
             </span>
-            <span>{step === 1 ? "50%" : "100%"}</span>
+            <span className="rounded-full border border-line bg-white/80 px-3 py-1 text-xs font-medium text-mist">
+              No payment details required
+            </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[#efeaf8]">
+
+          <p className="mt-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-purple">Cyber Studio Lab</p>
+          <h2
+            className="mt-2 max-w-xl text-[clamp(1.7rem,3.2vw,2.35rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-paper"
+            style={{ fontFamily: "var(--font-form-display), var(--font-source), sans-serif" }}
+          >
+            Let&apos;s build your future in tech.
+          </h2>
+          <p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-mist">
+            Tell us a little about yourself. We&apos;ll help you find the right technology learning path.
+          </p>
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            {[
+              { n: 1, label: "Personal & education" },
+              { n: 2, label: "Your tech journey" },
+            ].map((item) => {
+              const active = step === item.n;
+              const done = step > item.n;
+              return (
+                <div
+                  key={item.n}
+                  className={cn(
+                    "flex items-center gap-3 rounded-2xl border px-3.5 py-3 transition-colors",
+                    active || done
+                      ? "border-purple/25 bg-white shadow-[0_10px_30px_rgba(103,61,230,0.08)]"
+                      : "border-transparent bg-white/45",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "grid h-8 w-8 place-items-center rounded-full text-xs font-bold",
+                      active || done ? "bg-purple text-white" : "bg-[#ebe8f4] text-mist",
+                    )}
+                  >
+                    {item.n}
+                  </span>
+                  <div>
+                    <p className={cn("text-[0.68rem] font-semibold uppercase tracking-[0.12em]", active || done ? "text-purple" : "text-mist")}>
+                      Step {item.n}
+                    </p>
+                    <p className={cn("text-sm font-semibold", active || done ? "text-paper" : "text-mist")}>{item.label}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#ebe8f4]">
             <motion.div
-              className="h-full rounded-full bg-[#8B5CF6]"
+              className="h-full rounded-full bg-[image:var(--gradient-cta)]"
               initial={false}
               animate={{ width: step === 1 ? "50%" : "100%" }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -284,7 +325,7 @@ export function RegistrationForm() {
         </div>
       </div>
 
-      <div className="px-6 py-6 md:px-8 md:py-8">
+      <div className="px-6 py-7 md:px-8 md:py-8">
         <AnimatePresence mode="wait">
           {step === 1 ? (
             <motion.div
@@ -299,7 +340,7 @@ export function RegistrationForm() {
                 <Field id={`${formId}-fullName`} label="Full name" error={errors.fullName}>
                   <input
                     id={`${formId}-fullName`}
-                    className={cn(inputClass, errors.fullName && "border-[#c43b5a]")}
+                    className={cn(inputClass, errors.fullName && "border-red-400")}
                     value={values.fullName}
                     onChange={(e) => update("fullName", e.target.value)}
                     autoComplete="name"
@@ -312,7 +353,7 @@ export function RegistrationForm() {
                 <input
                   id={`${formId}-email`}
                   type="email"
-                  className={cn(inputClass, errors.email && "border-[#c43b5a]")}
+                  className={cn(inputClass, errors.email && "border-red-400")}
                   value={values.email}
                   onChange={(e) => update("email", e.target.value)}
                   autoComplete="email"
@@ -323,7 +364,7 @@ export function RegistrationForm() {
                 <input
                   id={`${formId}-phone`}
                   type="tel"
-                  className={cn(inputClass, errors.phone && "border-[#c43b5a]")}
+                  className={cn(inputClass, errors.phone && "border-red-400")}
                   value={values.phone}
                   onChange={(e) => update("phone", e.target.value)}
                   autoComplete="tel"
@@ -335,7 +376,7 @@ export function RegistrationForm() {
               <Field id={`${formId}-city`} label="Current city" error={errors.city}>
                 <input
                   id={`${formId}-city`}
-                  className={cn(inputClass, errors.city && "border-[#c43b5a]")}
+                  className={cn(inputClass, errors.city && "border-red-400")}
                   value={values.city}
                   onChange={(e) => update("city", e.target.value)}
                   autoComplete="address-level2"
@@ -345,7 +386,7 @@ export function RegistrationForm() {
               <Field id={`${formId}-qualification`} label="Highest qualification" error={errors.qualification}>
                 <select
                   id={`${formId}-qualification`}
-                  className={cn(inputClass, errors.qualification && "border-[#c43b5a]")}
+                  className={cn(inputClass, errors.qualification && "border-red-400")}
                   value={values.qualification}
                   onChange={(e) => update("qualification", e.target.value)}
                   aria-invalid={Boolean(errors.qualification)}
@@ -362,7 +403,7 @@ export function RegistrationForm() {
                 <Field id={`${formId}-graduationYear`} label="Graduation year" error={errors.graduationYear}>
                   <select
                     id={`${formId}-graduationYear`}
-                    className={cn(inputClass, errors.graduationYear && "border-[#c43b5a]")}
+                    className={cn(inputClass, errors.graduationYear && "border-red-400")}
                     value={values.graduationYear}
                     onChange={(e) => update("graduationYear", e.target.value)}
                     aria-invalid={Boolean(errors.graduationYear)}
@@ -384,37 +425,59 @@ export function RegistrationForm() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -16 }}
               transition={{ duration: 0.28 }}
-              className="grid gap-5"
+              className="grid gap-6"
             >
-              <Field id={`${formId}-course`} label="Interested course" error={errors.course}>
-                <select
-                  id={`${formId}-course`}
-                  className={cn(inputClass, errors.course && "border-[#c43b5a]")}
-                  value={values.course}
-                  onChange={(e) => update("course", e.target.value)}
-                  aria-invalid={Boolean(errors.course)}
-                >
-                  <option value="">Select a course</option>
-                  {courses.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              <fieldset id={`${formId}-course`} tabIndex={-1} className="outline-none">
+                <legend className="mb-3 text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
+                  Interested course
+                </legend>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {courses.map((item) => {
+                    const selected = values.course === item;
+                    return (
+                      <label
+                        key={item}
+                        className={cn(
+                          "cursor-pointer rounded-2xl border px-4 py-3.5 text-sm font-medium transition-all",
+                          selected
+                            ? "border-purple/45 bg-[var(--pastel-lilac)] text-paper shadow-[0_10px_28px_rgba(103,61,230,0.1)]"
+                            : "border-[#e7e5ef] bg-[#f7f6fb] text-mist hover:border-purple/30 hover:text-paper",
+                          errors.course && !values.course && "border-red-400/50",
+                        )}
+                      >
+                        <input
+                          type="radio"
+                          name="course"
+                          className="sr-only"
+                          checked={selected}
+                          onChange={() => update("course", item)}
+                        />
+                        {item}
+                      </label>
+                    );
+                  })}
+                </div>
+                {errors.course ? (
+                  <p className="mt-1.5 text-sm text-red-500" role="alert">
+                    {errors.course}
+                  </p>
+                ) : null}
+              </fieldset>
 
               <fieldset id={`${formId}-learningMode`} tabIndex={-1} className="outline-none">
-                <legend className="mb-2 text-sm font-medium text-[#2a2a33]">Preferred learning mode</legend>
-                <div className="grid gap-2 sm:grid-cols-3">
+                <legend className="mb-3 text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
+                  Preferred learning mode
+                </legend>
+                <div className="grid gap-2.5 sm:grid-cols-3">
                   {learningModes.map((item) => (
                     <label
                       key={item}
                       className={cn(
-                        "cursor-pointer rounded-xl border px-3 py-3 text-sm transition-colors",
+                        "cursor-pointer rounded-2xl border px-3.5 py-3.5 text-center text-sm font-medium transition-all",
                         values.learningMode === item
-                          ? "border-[#8B5CF6] bg-[#8B5CF6]/10 text-[#5b21b6]"
-                          : "border-[#e4e2ec] bg-white text-[#3a3944] hover:border-[#c4b5fd]",
-                        errors.learningMode && !values.learningMode && "border-[#c43b5a]/50",
+                          ? "border-purple/45 bg-[var(--pastel-lilac)] text-paper shadow-[0_10px_28px_rgba(103,61,230,0.1)]"
+                          : "border-[#e7e5ef] bg-[#f7f6fb] text-mist hover:border-purple/30 hover:text-paper",
+                        errors.learningMode && !values.learningMode && "border-red-400/50",
                       )}
                     >
                       <input
@@ -429,45 +492,47 @@ export function RegistrationForm() {
                   ))}
                 </div>
                 {errors.learningMode ? (
-                  <p className="mt-1.5 text-sm text-[#c43b5a]" role="alert">
+                  <p className="mt-1.5 text-sm text-red-500" role="alert">
                     {errors.learningMode}
                   </p>
                 ) : null}
               </fieldset>
 
-              <Field id={`${formId}-experience`} label="Current technical experience" error={errors.experience}>
-                <select
-                  id={`${formId}-experience`}
-                  className={cn(inputClass, errors.experience && "border-[#c43b5a]")}
-                  value={values.experience}
-                  onChange={(e) => update("experience", e.target.value)}
-                  aria-invalid={Boolean(errors.experience)}
-                >
-                  <option value="">Select experience</option>
-                  {experienceLevels.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <Field id={`${formId}-experience`} label="Current technical experience" error={errors.experience}>
+                  <select
+                    id={`${formId}-experience`}
+                    className={cn(inputClass, errors.experience && "border-red-400")}
+                    value={values.experience}
+                    onChange={(e) => update("experience", e.target.value)}
+                    aria-invalid={Boolean(errors.experience)}
+                  >
+                    <option value="">Select experience</option>
+                    {experienceLevels.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
 
-              <Field id={`${formId}-goal`} label="What is your main learning goal?" error={errors.goal}>
-                <select
-                  id={`${formId}-goal`}
-                  className={cn(inputClass, errors.goal && "border-[#c43b5a]")}
-                  value={values.goal}
-                  onChange={(e) => update("goal", e.target.value)}
-                  aria-invalid={Boolean(errors.goal)}
-                >
-                  <option value="">Select a goal</option>
-                  {learningGoals.map((item) => (
-                    <option key={item} value={item}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+                <Field id={`${formId}-goal`} label="Main learning goal" error={errors.goal}>
+                  <select
+                    id={`${formId}-goal`}
+                    className={cn(inputClass, errors.goal && "border-red-400")}
+                    value={values.goal}
+                    onChange={(e) => update("goal", e.target.value)}
+                    aria-invalid={Boolean(errors.goal)}
+                  >
+                    <option value="">Select a goal</option>
+                    {learningGoals.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
 
               <Field id={`${formId}-message`} label="Additional message (optional)">
                 <textarea
@@ -475,7 +540,7 @@ export function RegistrationForm() {
                   className={cn(inputClass, "min-h-28 resize-y")}
                   value={values.message}
                   onChange={(e) => update("message", e.target.value)}
-                  placeholder="Tell us about your learning goals..."
+                  placeholder="Anything else we should know about your goals..."
                 />
               </Field>
             </motion.div>
@@ -483,30 +548,31 @@ export function RegistrationForm() {
         </AnimatePresence>
 
         {submitError ? (
-          <p className="mt-6 rounded-xl border border-[#f3c4ce] bg-[#fff5f7] px-4 py-3 text-sm text-[#c43b5a]" role="alert">
+          <p className="mt-6 rounded-2xl border border-red-400/30 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert">
             {submitError}
           </p>
         ) : null}
 
-        <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step === 2 ? (
             <button
               type="button"
               onClick={() => setStep(1)}
               disabled={submitting}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#e4e2ec] px-5 text-sm font-semibold text-[#2a2a33] transition-colors hover:border-[#8B5CF6]/40 disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-semibold text-paper transition-colors hover:border-purple/40 hover:bg-[#f7f6fb] disabled:opacity-60"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Previous
             </button>
           ) : (
-            <p className="text-sm text-[#8a8796]">Takes about a minute.</p>
+            <p className="text-sm text-mist">Takes about a minute · Step 1 of 2</p>
           )}
 
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#8B5CF6] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(139,92,246,0.28)] transition-[opacity,transform] hover:opacity-95 disabled:opacity-70"
+            className="btn-glow inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-semibold text-on-accent shadow-[0_14px_34px_rgba(103,61,230,0.28)] transition-[opacity,transform] hover:opacity-95 disabled:opacity-70"
+            style={{ backgroundImage: "var(--gradient-cta)" }}
           >
             {submitting ? (
               <>

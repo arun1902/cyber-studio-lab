@@ -3,42 +3,66 @@
 import { Reveal } from "@/components/animations/reveal";
 import { Badge } from "@/components/ui/badge";
 import { FilterChip } from "@/components/ui/filter-chip";
-import { GlassCard } from "@/components/ui/glass-card";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { showcaseProjects } from "@/data/projects";
+import { showcaseProjects, type ProjectCardTone } from "@/data/projects";
+import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 
-const filters = ["All", "AI Development", "DevOps", "Python", "Full Stack", "Cybersecurity"] as const;
+const featuredIds = [
+  "ai-chatbot",
+  "doc-intelligence",
+  "ai-automation",
+  "dockerized-web",
+  "cicd-pipeline",
+  "cloud-deploy",
+  "rest-api",
+  "student-system",
+] as const;
+
+const filters = ["All", "AI Development", "DevOps", "Python"] as const;
+
+const toneClass: Record<ProjectCardTone, string> = {
+  lilac: "bg-[linear-gradient(160deg,#efeaff_0%,#e4dbff_100%)]",
+  sky: "bg-[linear-gradient(160deg,#e8f2ff_0%,#d9ebff_100%)]",
+  mint: "bg-[linear-gradient(160deg,#e9fbf3_0%,#d5f5e8_100%)]",
+  sand: "bg-[linear-gradient(160deg,#fff6e8_0%,#ffe8c8_100%)]",
+  white: "bg-[linear-gradient(160deg,#f4f4f5_0%,#eaeaec_100%)]",
+};
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  const projects = useMemo(
-    () => (filter === "All" ? showcaseProjects : showcaseProjects.filter((project) => project.category === filter)),
-    [filter],
+  const featured = useMemo(
+    () => featuredIds.map((id) => showcaseProjects.find((project) => project.id === id)).filter((project) => project != null),
+    [],
   );
-  const active = showcaseProjects.find((project) => project.id === activeId) ?? null;
+  const projects = useMemo(
+    () => (filter === "All" ? featured : featured.filter((project) => project.category === filter)),
+    [featured, filter],
+  );
+  const active = featured.find((project) => project.id === activeId) ?? null;
 
   return (
-    <section id="projects" className="landing-section">
+    <section id="projects" className="landing-section section-band-light !py-12 md:!py-16">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <SectionHeading
-            eyebrow="Live projects"
+            align="center"
             title={
               <>
                 Build work you can
-                <span className="text-gradient"> demo.</span>
+                <br />
+                demo with confidence
               </>
             }
-            description="These are guided educational projects inside the curriculum. Selected students may also get opportunities on real client work — that is not automatic for every learner."
+            description="Guided educational projects inside the curriculum — designed to look and feel like real product work."
           />
         </Reveal>
 
-        <div className="mt-7 flex flex-wrap gap-2">
+        <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-ink-secondary p-1">
           {filters.map((item) => (
             <FilterChip key={item} active={filter === item} onClick={() => setFilter(item)}>
               {item}
@@ -46,37 +70,36 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
           {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.04}>
-              <button type="button" className="h-full w-full text-left" onClick={() => setActiveId(project.id)} data-cursor="View">
-                <GlassCard hover className="group h-full overflow-hidden p-0">
-                  <div className="relative h-40 overflow-hidden bg-ink">
-                    <Image
-                      src={project.image}
-                      alt={`${project.title} preview`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-secondary/90 via-transparent to-transparent" />
+            <Reveal key={project.id} delay={index * 0.03}>
+              <button type="button" className="group w-full text-left" onClick={() => setActiveId(project.id)}>
+                <div
+                  className={cn(
+                    "relative aspect-[3/4] overflow-hidden rounded-[1.35rem] transition-transform duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_22px_50px_rgba(16,12,40,0.14)]",
+                    toneClass[project.cardTone],
+                  )}
+                >
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(16,12,40,0.08)_0%,transparent_28%,rgba(16,12,40,0.82)_100%)]" />
+                  <span className="absolute left-3 top-3 rounded-full bg-black/40 px-2.5 py-1 text-[0.65rem] font-medium text-white backdrop-blur-md">
+                    {project.category}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 md:p-4">
+                    <p className="font-sans text-sm font-semibold leading-snug tracking-[-0.02em] text-white md:text-base">
+                      {project.title}
+                    </p>
+                    <p className="mt-1 line-clamp-1 text-[0.7rem] text-white/75 md:text-xs">
+                      {project.stack.slice(0, 2).join(" · ")}
+                    </p>
                   </div>
-                  <div className="p-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone="mist">{project.category}</Badge>
-                      <Badge tone="blue">Guided project</Badge>
-                    </div>
-                    <h3 className="mt-3 font-sans text-lg font-semibold tracking-[-0.015em] text-paper">{project.title}</h3>
-                    <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-mist">{project.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.stack.slice(0, 3).map((tech) => (
-                        <span key={tech} className="rounded-md border border-line px-2 py-1 text-[0.7rem] text-paper/75">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </GlassCard>
+                </div>
               </button>
             </Reveal>
           ))}
@@ -86,7 +109,7 @@ export function ProjectsSection() {
       <AnimatePresence>
         {active && (
           <motion.div
-            className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
+            className="fixed inset-0 z-[70] flex items-end justify-center bg-black/60 p-4 backdrop-blur-sm sm:items-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -96,56 +119,36 @@ export function ProjectsSection() {
               role="dialog"
               aria-modal="true"
               aria-label={active.title}
-              className="glass max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl p-0"
+              className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-[1.5rem] bg-white shadow-2xl"
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 16, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="relative h-48 overflow-hidden sm:h-56">
+              <div className={cn("relative h-56 overflow-hidden sm:h-64", toneClass[active.cardTone])}>
                 <Image src={active.image} alt={`${active.title} preview`} fill sizes="576px" className="object-cover" />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-secondary to-transparent" />
               </div>
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <Badge tone="blue">Guided educational project</Badge>
+                    <Badge tone="purple">Guided educational project</Badge>
                     <h3 className="mt-3 font-sans text-2xl font-semibold tracking-[-0.02em] text-paper">{active.title}</h3>
                   </div>
                   <button
                     type="button"
-                    className="rounded-xl border border-line px-3 py-2 text-sm text-mist hover:text-paper"
+                    className="rounded-full border border-line px-3 py-2 text-sm text-mist hover:text-paper"
                     onClick={() => setActiveId(null)}
                   >
                     Close
                   </button>
                 </div>
-                <p className="mt-4 text-mist">{active.description}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-paper/60">Stack</p>
-                    <p className="mt-2 text-sm text-paper/85">{active.stack.join(" · ")}</p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-paper/60">Difficulty</p>
-                    <p className="mt-2 text-sm text-paper/85">{active.difficulty}</p>
-                  </div>
-                </div>
-                <div className="mt-5">
-                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-paper/60">Skills developed</p>
-                  <ul className="mt-2 space-y-1 text-sm text-mist">
-                    {active.skills.map((skill) => (
-                      <li key={skill}>• {skill}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-5">
-                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-paper/60">Learning outcomes</p>
-                  <ul className="mt-2 space-y-1 text-sm text-mist">
-                    {active.outcomes.map((outcome) => (
-                      <li key={outcome}>• {outcome}</li>
-                    ))}
-                  </ul>
+                <p className="mt-3 text-sm leading-7 text-mist">{active.description}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {active.stack.map((tech) => (
+                    <span key={tech} className="rounded-full bg-ink-secondary px-3 py-1 text-xs text-paper">
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.div>

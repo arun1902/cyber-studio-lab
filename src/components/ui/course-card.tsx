@@ -1,50 +1,91 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
-import type { Course } from "@/data/courses";
+import type { Course, CourseAccent } from "@/data/courses";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+
+const themes: Record<
+  CourseAccent,
+  {
+    card: string;
+    icon: string;
+    badge: string;
+    chip: string;
+    divider: string;
+    cta: string;
+    title: string;
+    body: string;
+    muted: string;
+  }
+> = {
+  purple: {
+    card: "border-transparent bg-[linear-gradient(165deg,#2f1c6a_0%,#1c0f45_55%,#140a33_100%)] text-white shadow-[0_22px_50px_rgba(47,28,106,0.28)]",
+    icon: "bg-white/15 text-white",
+    badge: "border-white/20 bg-white/10 text-white",
+    chip: "bg-white/10 text-white/85",
+    divider: "border-white/15",
+    cta: "text-white",
+    title: "text-white",
+    body: "text-white/70",
+    muted: "text-white/60",
+  },
+  blue: {
+    card: "border-[#cfe3ff] bg-[linear-gradient(165deg,#eef6ff_0%,#dcebff_100%)]",
+    icon: "bg-[#3b82f6] text-white",
+    badge: "border-[#93c5fd] bg-white/70 text-[#1d4ed8]",
+    chip: "bg-white/80 text-[#1e3a8a]/80",
+    divider: "border-[#bfdbfe]",
+    cta: "text-[#2563eb]",
+    title: "text-paper",
+    body: "text-mist",
+    muted: "text-mist",
+  },
+  lime: {
+    card: "border-[#c6f0d8] bg-[linear-gradient(165deg,#eefbf4_0%,#d8f5e6_100%)]",
+    icon: "bg-[#00b67a] text-white",
+    badge: "border-[#86efac] bg-white/70 text-[#047857]",
+    chip: "bg-white/80 text-[#065f46]/80",
+    divider: "border-[#bbf7d0]",
+    cta: "text-[#059669]",
+    title: "text-paper",
+    body: "text-mist",
+    muted: "text-mist",
+  },
+  violet: {
+    card: "border-[#e4d7ff] bg-[linear-gradient(165deg,#f5f0ff_0%,#ebe0ff_100%)]",
+    icon: "bg-[#673de6] text-white",
+    badge: "border-[#c4b5fd] bg-white/70 text-[#5b21b6]",
+    chip: "bg-white/80 text-[#4c1d95]/75",
+    divider: "border-[#ddd6fe]",
+    cta: "text-[#673de6]",
+    title: "text-paper",
+    body: "text-mist",
+    muted: "text-mist",
+  },
+  cyan: {
+    card: "border-[#ffe2b8] bg-[linear-gradient(165deg,#fff8ec_0%,#ffefd2_100%)]",
+    icon: "bg-[#f5a524] text-white",
+    badge: "border-[#fcd34d] bg-white/70 text-[#b45309]",
+    chip: "bg-white/80 text-[#92400e]/80",
+    divider: "border-[#fde68a]",
+    cta: "text-[#d97706]",
+    title: "text-paper",
+    body: "text-mist",
+    muted: "text-mist",
+  },
+};
 
 export function CourseCard({ course, index = 0 }: { course: Course; index?: number }) {
   const reduced = usePrefersReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springX = useSpring(rotateX, { stiffness: 180, damping: 18 });
-  const springY = useSpring(rotateY, { stiffness: 180, damping: 18 });
-  const glareX = useMotionValue(50);
-  const glareY = useMotionValue(50);
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.14), transparent 45%)`;
-
-  function onMove(event: React.MouseEvent<HTMLDivElement>) {
-    if (reduced || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    rotateX.set((0.5 - py) * 10);
-    rotateY.set((px - 0.5) * 12);
-    glareX.set(px * 100);
-    glareY.set(py * 100);
-  }
-
-  function onLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
-    glareX.set(50);
-    glareY.set(50);
-  }
+  const theme = themes[course.accent];
 
   return (
     <motion.div
-      ref={ref}
-      className={cn("group relative h-full", course.glowClass)}
-      style={reduced ? undefined : { rotateX: springX, rotateY: springY, transformPerspective: 900 }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      className="group relative h-full"
       initial={reduced ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
@@ -52,34 +93,75 @@ export function CourseCard({ course, index = 0 }: { course: Course; index?: numb
     >
       <Link
         href={`/courses/${course.slug}`}
-        className="glass-border relative flex h-full flex-col overflow-hidden rounded-[1.35rem] bg-ink-secondary p-6 transition-transform duration-300 group-hover:-translate-y-1"
+        className={cn(
+          "relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border p-6 transition-[transform,box-shadow] duration-400 hover:-translate-y-1",
+          theme.card,
+        )}
         data-cursor="Explore"
       >
-        <motion.div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glare }} />
-        <div className={cn("pointer-events-none absolute inset-0 bg-gradient-to-br opacity-80", course.accentClass)} />
+        <div className="relative -mx-6 -mt-6 mb-5 h-52 overflow-hidden sm:h-56">
+          <Image
+            src={course.cover}
+            alt={`${course.title} learning program`}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover"
+          />
+        </div>
+        <div
+          className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-40 blur-2xl"
+          style={{
+            background:
+              course.accent === "purple"
+                ? "rgba(139,92,246,0.55)"
+                : course.accent === "blue"
+                  ? "rgba(59,130,246,0.35)"
+                  : course.accent === "lime"
+                    ? "rgba(0,182,122,0.3)"
+                    : course.accent === "violet"
+                      ? "rgba(103,61,230,0.28)"
+                      : "rgba(245,165,36,0.35)",
+          }}
+          aria-hidden="true"
+        />
 
         <div className="relative flex items-start justify-between gap-4">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl border border-line bg-black/30 font-mono text-xs tracking-[0.14em] text-paper">
+          <div className={cn("grid h-12 w-12 place-items-center rounded-2xl text-xs font-bold tracking-[0.08em]", theme.icon)}>
             {course.iconLabel}
           </div>
-          <Badge tone="mist">{course.duration}</Badge>
+          <span
+            className={cn(
+              "inline-flex items-center rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em]",
+              theme.badge,
+            )}
+          >
+            {course.duration}
+          </span>
         </div>
 
-        <h3 className="relative mt-5 font-display text-xl font-semibold tracking-[-0.015em] text-paper">{course.shortTitle}</h3>
-        <p className="relative mt-2 flex-1 text-sm leading-6 text-mist">{course.summary}</p>
+        <h3 className={cn("relative mt-5 font-sans text-xl font-semibold tracking-[-0.015em]", theme.title)}>
+          {course.title}
+        </h3>
+        <p className={cn("relative mt-2 text-sm leading-6", theme.body)}>{course.summary}</p>
+        <p className={cn("relative mt-3 text-xs leading-5", theme.muted)}>
+          Outcomes: {course.skills.slice(0, 2).join(" · ")}
+        </p>
+        <p className={cn("relative mt-1 flex-1 text-xs leading-5", theme.muted)}>
+          Projects: {course.projects.slice(0, 2).join(" · ")}
+        </p>
 
         <div className="relative mt-5 flex flex-wrap gap-2">
           {course.technologies.slice(0, 3).map((tech) => (
-            <span key={tech} className="rounded-md border border-line bg-black/20 px-2 py-1 text-[0.7rem] text-paper/80">
+            <span key={tech} className={cn("rounded-full px-2.5 py-1 text-[0.7rem] font-medium", theme.chip)}>
               {tech}
             </span>
           ))}
         </div>
 
-        <div className="relative mt-6 flex items-center justify-between border-t border-line pt-4 text-sm text-paper">
-          <span className="text-mist">{course.level}</span>
-          <span className="inline-flex items-center gap-1 font-medium text-blue">
-            Explore course
+        <div className={cn("relative mt-6 flex items-center justify-between border-t pt-4 text-sm", theme.divider)}>
+          <span className={theme.muted}>{course.level}</span>
+          <span className={cn("inline-flex items-center gap-1 font-semibold", theme.cta)}>
+            Explore
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>

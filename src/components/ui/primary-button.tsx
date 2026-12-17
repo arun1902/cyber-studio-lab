@@ -4,10 +4,13 @@ import { Magnetic } from "@/components/ui/magnetic";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
+type Tone = "brand" | "inverse" | "solid";
+
 type Common = {
   children: React.ReactNode;
   className?: string;
   magnetic?: boolean;
+  tone?: Tone;
 };
 
 type AsButton = Common &
@@ -20,12 +23,21 @@ type AsLink = Common & {
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
-export function PrimaryButton({ children, className, magnetic = true, ...props }: AsButton | AsLink) {
+export function PrimaryButton({
+  children,
+  className,
+  magnetic = true,
+  tone = "brand",
+  ...props
+}: AsButton | AsLink) {
   const classes = cn(
-    "btn-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold tracking-[-0.01em] text-on-accent transition-[transform,box-shadow,opacity] duration-300 hover:opacity-95",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold tracking-[-0.01em] transition-[transform,box-shadow,opacity] duration-300 hover:opacity-95",
+    tone === "brand" && "btn-glow text-on-accent",
+    tone === "inverse" && "btn-inverse",
+    tone === "solid" && "btn-solid",
     className,
   );
-  const style = { backgroundImage: "var(--gradient-cta)" } as const;
+  const style = tone === "brand" ? ({ backgroundImage: "var(--gradient-cta)" } as const) : undefined;
 
   const content =
     "href" in props && props.href ? (

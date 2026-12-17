@@ -4,16 +4,17 @@ export function FilterChip({
   active,
   children,
   className,
+  tone: _tone,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean }) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: boolean; tone?: string }) {
   return (
     <button
       type="button"
       className={cn(
-        "rounded-lg border px-3 py-1.5 text-sm transition-colors",
+        "rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
         active
-          ? "border-blue/45 bg-blue/10 text-paper"
-          : "border-line bg-white/[0.03] text-mist hover:border-white/15 hover:text-paper",
+          ? "bg-paper text-ink shadow-sm"
+          : "bg-transparent text-mist hover:bg-black/5 hover:text-paper",
         className,
       )}
       {...props}

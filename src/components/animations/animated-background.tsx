@@ -8,28 +8,24 @@ export function AnimatedBackground({ className }: { className?: string }) {
 
   return (
     <div className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden="true">
-      <div className="grid-field absolute inset-0 opacity-70" />
       <div
         className={cn(
-          "absolute -left-[10%] top-[8%] h-[420px] w-[420px] rounded-full bg-purple/20 blur-[100px]",
-          !reduced && "orb-drift-a",
-        )}
-      />
-      <div
-        className={cn(
-          "absolute -right-[8%] top-[18%] h-[380px] w-[380px] rounded-full bg-blue/15 blur-[110px]",
+          "absolute -right-[12%] top-[-8%] h-[55vh] w-[55vh] rounded-full bg-sky-400/20 blur-[120px]",
           !reduced && "orb-drift-b",
         )}
       />
       <div
         className={cn(
-          "absolute bottom-[-10%] left-[30%] h-[320px] w-[320px] rounded-full bg-lime/10 blur-[120px]",
+          "absolute -left-[16%] bottom-[-18%] h-[45vh] w-[45vh] rounded-full bg-indigo-400/15 blur-[130px]",
           !reduced && "orb-drift-a",
         )}
       />
-      {!reduced && (
-        <div className="scan-line absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue/40 to-transparent" />
-      )}
+      <div
+        className={cn(
+          "absolute left-[40%] top-[30%] h-[30vh] w-[30vh] rounded-full bg-lime/10 blur-[100px]",
+          !reduced && "orb-drift-a",
+        )}
+      />
     </div>
   );
 }

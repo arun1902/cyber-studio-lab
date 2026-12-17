@@ -4,7 +4,7 @@ const tones = {
   purple: "border-purple/30 bg-purple/10 text-purple",
   blue: "border-blue/30 bg-blue/10 text-blue",
   lime: "border-lime/30 bg-lime/10 text-lime",
-  mist: "border-line bg-white/5 text-mist",
+  mist: "border-line bg-ink-secondary text-mist",
 } as const;
 
 export function Badge({

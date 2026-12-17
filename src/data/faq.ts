@@ -7,11 +7,11 @@ export const landingFaqs: FaqItem[] = [
   {
     question: "Who is CYBER STUDIO LAB for?",
     answer:
-      "Fresh graduates, final-year students, and beginners who want structured, instructor-led technology training with practical projects.",
+      "Students, graduates, beginners, and working professionals who want practical, industry-relevant technology skills through structured learning programs.",
   },
   {
     question: "How long is each program?",
-    answer: "Every core program runs for 12 weeks, with a clear weekly roadmap from foundations to a capstone project.",
+    answer: "Each core program is a 3-month journey with a 12-week roadmap, from foundations through practical assignments to a capstone project.",
   },
   {
     question: "What does the 7-day free trial include?",
@@ -27,10 +27,6 @@ export const landingFaqs: FaqItem[] = [
     question: "Do students work on real client projects?",
     answer:
       "Students build guided industry-level projects as part of the curriculum. Opportunities to contribute to real client work may be available for selected students and are not guaranteed for every learner.",
-  },
-  {
-    question: "What does the program cost?",
-    answer: "Core programs are priced approximately ₹15,000–₹16,000 for the 12-week journey. Final pricing is confirmed at enrolment.",
   },
   {
     question: "Is placement guaranteed?",

@@ -1,5 +1,7 @@
 import type { CourseAccent } from "@/data/courses";
 
+export type ProjectCardTone = "lilac" | "sky" | "mint" | "sand" | "white";
+
 export type ShowcaseProject = {
   id: string;
   title: string;
@@ -12,8 +14,9 @@ export type ShowcaseProject = {
   outcomes: string[];
   accent: CourseAccent;
   kind: "guided";
-  /** Dummy preview art under /public/projects */
+  /** Lifestyle / campaign art under /public/projects */
   image: string;
+  cardTone: ProjectCardTone;
 };
 
 export const showcaseProjects: ShowcaseProject[] = [
@@ -29,7 +32,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Ship a working chat interface", "Handle errors and rate limits gracefully"],
     accent: "purple",
     kind: "guided",
-    image: "/projects/real-ai-chat.jpg",
+    image: "/projects/showcase/proj-ai-chatbot-v2.jpg",
+    cardTone: "lilac",
   },
   {
     id: "doc-intelligence",
@@ -43,7 +47,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Index a document set", "Return grounded answers with sources"],
     accent: "purple",
     kind: "guided",
-    image: "/projects/real-ai-docs.jpg",
+    image: "/projects/showcase/proj-doc-intelligence-v2.jpg",
+    cardTone: "sky",
   },
   {
     id: "ai-automation",
@@ -57,7 +62,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Automate a repeatable task", "Log steps for debugging"],
     accent: "purple",
     kind: "guided",
-    image: "/projects/real-ai-auto.jpg",
+    image: "/projects/showcase/proj-ai-automation-v2.jpg",
+    cardTone: "mint",
   },
   {
     id: "dockerized-web",
@@ -71,7 +77,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Run the stack with one command", "Understand image layers"],
     accent: "blue",
     kind: "guided",
-    image: "/projects/real-devops-docker.jpg",
+    image: "/projects/showcase/proj-docker-v2.jpg",
+    cardTone: "sand",
   },
   {
     id: "cicd-pipeline",
@@ -85,7 +92,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Automate build and test", "Deploy from a green pipeline"],
     accent: "blue",
     kind: "guided",
-    image: "/projects/real-devops-cicd.jpg",
+    image: "/projects/showcase/proj-cicd-v2.jpg",
+    cardTone: "lilac",
   },
   {
     id: "cloud-deploy",
@@ -99,7 +107,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Reach a public health endpoint", "Document a simple runbook"],
     accent: "blue",
     kind: "guided",
-    image: "/projects/real-devops-cloud.jpg",
+    image: "/projects/showcase/proj-cloud-v2.jpg",
+    cardTone: "sky",
   },
   {
     id: "rest-api",
@@ -113,7 +122,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Expose documented CRUD endpoints", "Write basic automated tests"],
     accent: "lime",
     kind: "guided",
-    image: "/projects/real-python-api.jpg",
+    image: "/projects/showcase/proj-api-v2.jpg",
+    cardTone: "mint",
   },
   {
     id: "student-system",
@@ -127,7 +137,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Model relationships correctly", "Protect write operations"],
     accent: "lime",
     kind: "guided",
-    image: "/projects/real-python-sms.jpg",
+    image: "/projects/showcase/proj-students-v2.jpg",
+    cardTone: "sand",
   },
   {
     id: "db-app",
@@ -141,7 +152,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Ship durable storage", "Prove behavior with tests"],
     accent: "lime",
     kind: "guided",
-    image: "/projects/real-python-db.jpg",
+    image: "/projects/showcase/proj-database.jpg",
+    cardTone: "white",
   },
   {
     id: "ecommerce",
@@ -155,7 +167,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Complete a purchase flow", "Handle empty and error states"],
     accent: "violet",
     kind: "guided",
-    image: "/projects/real-fullstack-ecom.jpg",
+    image: "/projects/showcase/proj-ecommerce.jpg",
+    cardTone: "lilac",
   },
   {
     id: "job-portal",
@@ -169,7 +182,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Filter and apply to jobs", "Separate applicant and admin views"],
     accent: "violet",
     kind: "guided",
-    image: "/projects/real-fullstack-jobs.jpg",
+    image: "/projects/showcase/proj-jobs.jpg",
+    cardTone: "sky",
   },
   {
     id: "admin-dashboard",
@@ -183,7 +197,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Build reusable admin layouts", "Gate routes by role"],
     accent: "violet",
     kind: "guided",
-    image: "/projects/real-fullstack-admin.jpg",
+    image: "/projects/showcase/proj-admin.jpg",
+    cardTone: "mint",
   },
   {
     id: "vuln-lab",
@@ -197,7 +212,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Stay within authorized scope", "Produce reproducible findings"],
     accent: "cyan",
     kind: "guided",
-    image: "/projects/real-cyber-vuln.jpg",
+    image: "/projects/showcase/proj-vuln-lab.jpg",
+    cardTone: "sand",
   },
   {
     id: "web-sec-lab",
@@ -211,7 +227,8 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Identify and explain key web risks", "Suggest practical fixes"],
     accent: "cyan",
     kind: "guided",
-    image: "/projects/real-cyber-web.jpg",
+    image: "/projects/showcase/proj-websec.jpg",
+    cardTone: "lilac",
   },
   {
     id: "audit-report",
@@ -225,6 +242,7 @@ export const showcaseProjects: ShowcaseProject[] = [
     outcomes: ["Deliver a readable audit report", "Communicate risk without hype"],
     accent: "cyan",
     kind: "guided",
-    image: "/projects/real-cyber-audit.jpg",
+    image: "/projects/showcase/proj-audit.jpg",
+    cardTone: "white",
   },
 ];

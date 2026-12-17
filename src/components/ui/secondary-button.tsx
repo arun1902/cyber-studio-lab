@@ -22,7 +22,7 @@ type AsLink = Common & {
 
 export function SecondaryButton({ children, className, magnetic = true, ...props }: AsButton | AsLink) {
   const classes = cn(
-    "inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white/5 px-5 text-sm font-semibold tracking-[-0.01em] text-paper backdrop-blur-sm transition-colors duration-300 hover:border-blue/50 hover:bg-white/10",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-transparent px-7 text-sm font-semibold tracking-[-0.01em] text-paper transition-colors duration-300 hover:border-purple/40 hover:bg-purple/5",
     className,
   );
 

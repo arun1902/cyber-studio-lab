@@ -12,8 +12,8 @@ export function GlassCard({
   return (
     <div
       className={cn(
-        "glass-border relative overflow-hidden rounded-[1.25rem] bg-ink-secondary/80 p-6 backdrop-blur-xl",
-        hover && "transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.35)]",
+        "premium-card relative overflow-hidden p-6",
+        !hover && "hover:transform-none hover:shadow-[0_12px_40px_rgba(16,12,40,0.06)]",
         className,
       )}
     >

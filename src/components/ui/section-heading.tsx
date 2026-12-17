@@ -17,20 +17,16 @@ export function SectionHeading({
     <div className={cn(align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
         <p
-          className={cn(
-            "mb-3 flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-blue",
-            align === "center" && "justify-center",
-          )}
+          className={cn("mb-3 text-sm font-medium text-purple", align === "center" && "mx-auto")}
         >
-          <span className="h-px w-5 bg-blue/70" aria-hidden="true" />
           {eyebrow}
         </p>
       )}
-      <h2 className="max-w-3xl font-display text-[clamp(1.8rem,3.5vw,2.65rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-paper">
+      <h2 className="mx-auto max-w-3xl font-sans text-[clamp(1.95rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.035em] text-paper">
         {title}
       </h2>
       {description && (
-        <p className={cn("mt-3 max-w-xl text-[0.95rem] leading-7 text-mist", align === "center" && "mx-auto")}>
+        <p className={cn("mt-4 max-w-xl text-[1.05rem] leading-7 text-mist", align === "center" && "mx-auto")}>
           {description}
         </p>
       )}

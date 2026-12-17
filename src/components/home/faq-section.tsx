@@ -12,26 +12,25 @@ export function FaqSection() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section id="faq" className="landing-section">
+    <section id="faq" className="landing-section section-band-soft">
       <div className="mx-auto max-w-[900px]">
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="FAQ"
-            title="Clear answers before you enroll."
-            description="Honest details on format, pricing, trial, and outcomes — without inflated promises."
+            title="Clear answers before you enroll"
+            description="Honest details on format, trial, and outcomes — without inflated promises."
           />
         </Reveal>
 
-        <div className="mt-8 space-y-2.5">
+        <div className="mt-10 space-y-3">
           {landingFaqs.map((item, index) => {
             const isOpen = open === index;
             return (
               <Reveal key={item.question} delay={index * 0.03}>
                 <div
                   className={cn(
-                    "rounded-2xl border border-line bg-ink-secondary/70 transition-colors",
-                    isOpen && "border-purple/35 bg-ink-secondary",
+                    "rounded-[1.25rem] border border-line bg-white transition-shadow duration-300",
+                    isOpen && "shadow-[0_16px_40px_rgba(16,12,40,0.08)]",
                   )}
                 >
                   <button
@@ -40,10 +39,10 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     onClick={() => setOpen(isOpen ? -1 : index)}
                   >
-                    <span className="font-display text-lg tracking-[-0.02em] text-paper">{item.question}</span>
+                    <span className="font-sans text-lg font-semibold tracking-[-0.02em] text-paper">{item.question}</span>
                     <ChevronDown
                       className={cn(
-                        "h-4 w-4 shrink-0 text-blue transition-transform duration-300",
+                        "h-4 w-4 shrink-0 text-purple transition-transform duration-300",
                         isOpen && "rotate-180",
                       )}
                       aria-hidden="true"

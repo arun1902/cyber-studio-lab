@@ -20,8 +20,8 @@ export const metadata = pageMeta(
 
 export default function ThankYouPage() {
   return (
-    <div className={`${formSans.variable} ${formDisplay.variable}`}>
-      <section className="px-5 pb-14 pt-28 md:px-8 md:pb-20 md:pt-32">
+    <div className={`${formSans.variable} ${formDisplay.variable} bg-[#f7f7f8]`}>
+      <section className="px-5 pb-16 pt-28 md:px-8 md:pb-24 md:pt-32">
         <div
           className="mx-auto max-w-[640px]"
           style={{ fontFamily: "var(--font-form-sans), var(--font-source), sans-serif" }}

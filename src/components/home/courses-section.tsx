@@ -4,27 +4,16 @@ import { Reveal } from "@/components/animations/reveal";
 import { CourseCard } from "@/components/ui/course-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { courses } from "@/data/courses";
-import { site } from "@/lib/site";
 
 export function CoursesSection() {
   return (
-    <section id="courses" className="landing-section">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(640px_300px_at_85%_15%,rgba(139,92,246,0.1),transparent)]"
-        aria-hidden="true"
-      />
+    <section id="courses" className="landing-section section-band-soft !py-12 md:!py-16">
       <div className="relative mx-auto max-w-[1200px]">
         <Reveal>
           <SectionHeading
-            eyebrow="Programs"
-            title={
-              <>
-                Five paths.
-                <br />
-                One standard: ship.
-              </>
-            }
-            description={`${site.duration} of instructor-led learning. Approx. ${site.pricing}. Online and offline batches available.`}
+            align="center"
+            title="Explore Our Learning Programs"
+            description="Structured technology courses with live training, practical projects, and a 12-week roadmap. Online sessions, with offline options where available."
           />
         </Reveal>
 

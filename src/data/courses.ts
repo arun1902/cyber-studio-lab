@@ -15,7 +15,6 @@ export type Course = {
   summary: string;
   duration: string;
   level: string;
-  priceRange: string;
   formats: readonly ["Online", "Offline"];
   technologies: string[];
   skills: string[];
@@ -24,6 +23,7 @@ export type Course = {
   accentClass: string;
   glowClass: string;
   iconLabel: string;
+  cover: string;
   curriculum: CourseWeek[];
 };
 
@@ -35,15 +35,15 @@ export const courses: Course[] = [
     summary: "Build practical AI applications with LLMs, embeddings, RAG pipelines, and agent workflows.",
     duration: "12 weeks",
     level: "Beginner to Intermediate",
-    priceRange: "₹15,000–₹16,000",
     formats: ["Online", "Offline"],
     technologies: ["Python", "OpenAI APIs", "LangChain", "Vector DBs", "FastAPI"],
     skills: ["Prompt engineering", "RAG systems", "AI app architecture", "Agent automation"],
     projects: ["AI Chatbot", "Document Intelligence Assistant", "AI Automation Application"],
     accent: "purple",
-    accentClass: "from-purple/40 via-blue/20 to-transparent",
-    glowClass: "group-hover:shadow-[0_0_40px_rgba(139,92,246,0.35)]",
+    accentClass: "from-sky-400/25 via-transparent to-transparent",
+    glowClass: "group-hover:shadow-[0_20px_48px_rgba(56,189,248,0.2)]",
     iconLabel: "AI",
+    cover: "/projects/programs/prog-ai.jpg",
     curriculum: [
       { week: 1, title: "Python foundations", topics: ["Syntax", "Data structures", "Virtual environments"], assignment: "Setup notebook + CLI utilities" },
       { week: 2, title: "Git & developer workflow", topics: ["Git basics", "Branching", "Pull requests"], assignment: "Publish a starter repo" },
@@ -66,15 +66,15 @@ export const courses: Course[] = [
     summary: "Ship reliably with Linux, CI/CD, containers, cloud fundamentals, and Kubernetes basics.",
     duration: "12 weeks",
     level: "Beginner to Intermediate",
-    priceRange: "₹15,000–₹16,000",
     formats: ["Online", "Offline"],
     technologies: ["Linux", "Docker", "GitHub Actions", "AWS", "Kubernetes"],
     skills: ["CI/CD pipelines", "Containerization", "Cloud deployment", "Monitoring basics"],
     projects: ["Dockerized Web Application", "CI/CD Deployment Pipeline", "Cloud Deployment Project"],
     accent: "blue",
-    accentClass: "from-blue/40 via-purple/20 to-transparent",
-    glowClass: "group-hover:shadow-[0_0_40px_rgba(0,207,255,0.3)]",
+    accentClass: "from-blue/20 via-transparent to-transparent",
+    glowClass: "group-hover:shadow-[0_20px_48px_rgba(14,165,233,0.18)]",
     iconLabel: "OPS",
+    cover: "/projects/programs/prog-devops.jpg",
     curriculum: [
       { week: 1, title: "Linux foundations", topics: ["Shell", "Permissions", "Processes"], assignment: "Linux lab exercises" },
       { week: 2, title: "Networking & Git", topics: ["DNS", "SSH", "Git workflows"], assignment: "Secure remote access checklist" },
@@ -97,15 +97,15 @@ export const courses: Course[] = [
     summary: "Go from Python fundamentals to production-minded APIs, databases, auth, and testing.",
     duration: "12 weeks",
     level: "Beginner",
-    priceRange: "₹15,000–₹16,000",
     formats: ["Online", "Offline"],
     technologies: ["Python", "FastAPI", "SQL", "PostgreSQL", "Pytest"],
     skills: ["Backend APIs", "OOP design", "Database modeling", "Testing"],
     projects: ["REST API Backend", "Student Management System", "Database-Driven Application"],
     accent: "lime",
-    accentClass: "from-lime/30 via-blue/15 to-transparent",
-    glowClass: "group-hover:shadow-[0_0_40px_rgba(184,255,92,0.22)]",
+    accentClass: "from-lime/25 via-transparent to-transparent",
+    glowClass: "group-hover:shadow-[0_20px_48px_rgba(180,241,23,0.16)]",
     iconLabel: "PY",
+    cover: "/projects/programs/prog-python.jpg",
     curriculum: [
       { week: 1, title: "Python fundamentals I", topics: ["Types", "Control flow", "Functions"], assignment: "CLI mini tools" },
       { week: 2, title: "Python fundamentals II", topics: ["Files", "Exceptions", "Modules"], assignment: "Data processing script" },
@@ -123,20 +123,20 @@ export const courses: Course[] = [
   },
   {
     slug: "full-stack-development",
-    title: "Full Stack Development (React + Next.js)",
-    shortTitle: "Full Stack Development",
+    title: "Full Stack Web Development",
+    shortTitle: "Full Stack Web Development",
     summary: "Build modern web apps with HTML/CSS/JS, React, Next.js, Node, databases, and auth.",
     duration: "12 weeks",
     level: "Beginner to Intermediate",
-    priceRange: "₹15,000–₹16,000",
     formats: ["Online", "Offline"],
     technologies: ["HTML/CSS", "JavaScript", "React", "Next.js", "Node.js"],
     skills: ["Component design", "Full-stack architecture", "Auth flows", "Deployment"],
     projects: ["E-commerce Platform", "Job Portal", "Admin Dashboard"],
     accent: "violet",
-    accentClass: "from-purple/35 via-lime/10 to-transparent",
-    glowClass: "group-hover:shadow-[0_0_40px_rgba(139,92,246,0.28)]",
+    accentClass: "from-indigo-400/20 via-transparent to-transparent",
+    glowClass: "group-hover:shadow-[0_20px_48px_rgba(129,140,248,0.18)]",
     iconLabel: "FS",
+    cover: "/projects/programs/prog-fullstack.jpg",
     curriculum: [
       { week: 1, title: "Web foundations", topics: ["HTML", "Semantic markup", "Accessibility"], assignment: "Static landing page" },
       { week: 2, title: "CSS & layouts", topics: ["Flex/Grid", "Responsive", "Design tokens"], assignment: "Responsive UI kit" },
@@ -155,19 +155,19 @@ export const courses: Course[] = [
   {
     slug: "cybersecurity",
     title: "Cybersecurity Fundamentals",
-    shortTitle: "Cybersecurity",
+    shortTitle: "Cybersecurity Fundamentals",
     summary: "Learn networking, Linux security, web security fundamentals, and authorized lab assessment practices.",
     duration: "12 weeks",
     level: "Beginner",
-    priceRange: "₹15,000–₹16,000",
     formats: ["Online", "Offline"],
     technologies: ["Networking", "Linux", "OWASP", "Burp Suite basics", "Reporting"],
     skills: ["Threat awareness", "Web security basics", "Lab assessment", "Clear reporting"],
     projects: ["Authorized Vulnerability Assessment Lab", "Web Security Testing Lab", "Security Audit Report"],
     accent: "cyan",
-    accentClass: "from-blue/35 via-purple/25 to-transparent",
-    glowClass: "group-hover:shadow-[0_0_40px_rgba(0,207,255,0.28)]",
+    accentClass: "from-amber-300/20 via-transparent to-transparent",
+    glowClass: "group-hover:shadow-[0_20px_48px_rgba(251,191,36,0.16)]",
     iconLabel: "SEC",
+    cover: "/projects/programs/prog-cyber.jpg",
     curriculum: [
       { week: 1, title: "Networking basics", topics: ["OSI/TCP-IP", "Ports", "Common protocols"], assignment: "Network mapping worksheet" },
       { week: 2, title: "Operating systems", topics: ["Windows/Linux overview", "Processes", "Logs"], assignment: "OS hardening checklist" },
