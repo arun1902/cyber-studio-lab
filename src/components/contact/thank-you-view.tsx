@@ -30,7 +30,7 @@ export function ThankYouView() {
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--pastel-lilac)] text-purple">
           <Check className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h1 className="mt-5 font-sans text-3xl font-bold tracking-[-0.03em] text-paper">Thanks for your interest.</h1>
+        <h1 className="mt-5 font-display text-3xl font-semibold tracking-[-0.02em] text-paper">Thanks for your interest.</h1>
         <p className="mt-3 max-w-lg text-[0.95rem] leading-7 text-mist">
           Ready to start your free trial enquiry? Tell us about your background and we&apos;ll help you find the right
           path.
@@ -51,7 +51,7 @@ export function ThankYouView() {
       <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--pastel-mint)] text-lime">
         <Check className="h-6 w-6" aria-hidden="true" />
       </div>
-      <h1 className="mt-5 font-sans text-3xl font-bold tracking-[-0.03em] text-paper">
+      <h1 className="mt-5 font-display text-3xl font-semibold tracking-[-0.02em] text-paper">
         You&apos;re on the list, {payload.firstName}.
       </h1>
       <p className="mt-3 max-w-lg text-[0.95rem] leading-7 text-mist">

@@ -103,7 +103,7 @@ function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="block text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
+      <label htmlFor={id} className="block text-sm font-medium text-paper/85">
         {label}
       </label>
       {children}
@@ -117,7 +117,7 @@ function Field({
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-[#e7e5ef] bg-[#f7f6fb] px-4 py-3.5 text-[0.95rem] text-paper outline-none transition-[border-color,box-shadow,background-color] placeholder:text-mist/65 hover:border-[#d7d3e4] focus:border-purple/45 focus:bg-white focus:shadow-[0_0_0_4px_rgba(103,61,230,0.12)] disabled:opacity-60";
+  "w-full rounded-2xl border border-[#e7e5ef] bg-[#f7f6fb] px-4 py-3.5 font-sans text-base text-paper outline-none transition-[border-color,box-shadow,background-color] placeholder:text-mist/65 hover:border-[#d7d3e4] focus:border-purple/45 focus:bg-white focus:shadow-[0_0_0_4px_rgba(103,61,230,0.12)] disabled:opacity-60";
 
 export function RegistrationForm() {
   const router = useRouter();
@@ -259,7 +259,7 @@ export function RegistrationForm() {
 
         <div className="relative">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-purple px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white">
+            <span className="rounded-full bg-purple px-3 py-1 text-xs font-semibold text-white">
               7-day free trial
             </span>
             <span className="rounded-full border border-line bg-white/80 px-3 py-1 text-xs font-medium text-mist">
@@ -267,14 +267,11 @@ export function RegistrationForm() {
             </span>
           </div>
 
-          <p className="mt-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-purple">Cyber Studio Lab</p>
-          <h2
-            className="mt-2 max-w-xl text-[clamp(1.7rem,3.2vw,2.35rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-paper"
-            style={{ fontFamily: "var(--font-form-display), var(--font-source), sans-serif" }}
-          >
+          <p className="mt-5 text-sm font-medium text-purple">Cyber Studio Lab</p>
+          <h2 className="mt-2 max-w-xl font-display text-[clamp(1.75rem,3.2vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-paper">
             Let&apos;s build your future in tech.
           </h2>
-          <p className="mt-3 max-w-xl text-[0.95rem] leading-7 text-mist">
+          <p className="mt-3 max-w-xl text-base leading-7 text-mist">
             Tell us a little about yourself. We&apos;ll help you find the right technology learning path.
           </p>
 
@@ -304,7 +301,7 @@ export function RegistrationForm() {
                     {item.n}
                   </span>
                   <div>
-                    <p className={cn("text-[0.68rem] font-semibold uppercase tracking-[0.12em]", active || done ? "text-purple" : "text-mist")}>
+                    <p className={cn("text-xs font-medium", active || done ? "text-purple" : "text-mist")}>
                       Step {item.n}
                     </p>
                     <p className={cn("text-sm font-semibold", active || done ? "text-paper" : "text-mist")}>{item.label}</p>
@@ -428,7 +425,7 @@ export function RegistrationForm() {
               className="grid gap-6"
             >
               <fieldset id={`${formId}-course`} tabIndex={-1} className="outline-none">
-                <legend className="mb-3 text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
+                <legend className="mb-3 text-sm font-medium text-paper/85">
                   Interested course
                 </legend>
                 <div className="grid gap-2.5 sm:grid-cols-2">
@@ -465,7 +462,7 @@ export function RegistrationForm() {
               </fieldset>
 
               <fieldset id={`${formId}-learningMode`} tabIndex={-1} className="outline-none">
-                <legend className="mb-3 text-[0.82rem] font-semibold tracking-[0.01em] text-paper/85">
+                <legend className="mb-3 text-sm font-medium text-paper/85">
                   Preferred learning mode
                 </legend>
                 <div className="grid gap-2.5 sm:grid-cols-3">
